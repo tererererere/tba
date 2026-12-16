@@ -61,7 +61,7 @@ Aprendo la mano davanti alla webcam, MediaPipe Hands ne traccia i punti chiave e
     3
 
     Cesare
-In questo sketch, oltre al volume del microfono, ho deciso di usare anche una web Speech API. Le parole pronunciate al microfono vengono trascritte lettera per lettera in una griglia CSS che ricalcola righe, colonne e dimensione del testo per occupare sempre tutto il foglio. Contemporaneamente, il volume della voce modula in tempo reale il peso del variable font su tutti i glifi.
+In questo sketch, oltre al volume del microfono, è stata usato anche un web Speech API. Le parole pronunciate al microfono vengono trascritte lettera per lettera in una griglia CSS che ricalcola righe, colonne e dimensione del testo per occupare sempre tutto il foglio. Contemporaneamente, il volume della voce modula in tempo reale il peso del variable font su tutti i glifi.
 
     4
     
