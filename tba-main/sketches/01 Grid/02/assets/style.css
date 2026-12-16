@@ -1,0 +1,257 @@
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+  --time: 5s;
+	--min-w: 2.5%;    /* larghezza minima del nero */
+	--max-w: 97.5%;   /* larghezza massima del nero */
+	--min-h: 5%;
+	--max-h: 95%;
+}
+
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+/* .check {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 50%;
+  width: 50%;
+  background-color: red;
+  animation: check 1s linear infinite alternate;
+  transform-origin: bottom left;
+  transform: scale(2);
+}
+
+.check1 {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 50%;
+  width: 50%;
+  background-color: black;
+  animation: check2 1s linear infinite alternate;
+} */
+
+/* .check {
+  position: relative;
+  float: left;
+  background-color: grey;
+  animation: check 5s ease-in-out infinite alternate;
+}
+
+.check1 {
+  position: relative;
+  float: right;
+  background-color: grey;
+  animation: check 5s ease-in-out infinite alternate-reverse;
+} */
+/* cerca di capire come funziona ease-in-out e come cambiare keyframe per farlo funzionare */
+
+/* .rect1 {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  bottom: 0;
+  background-color: black;
+  
+}
+
+.rect2 {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  right: 0;
+  background-color: black;
+}
+
+@keyframes check {
+  0% {
+    height: 5%;
+  }
+
+  100% {
+    height: 95%;
+  }
+  0% {
+    width: 5%;
+  }
+
+  100% {
+    width: 195%
+  }
+}
+ */
+
+
+/* le parti nere */
+.rect  { background: black; }
+
+/* gli spazi bianchi (aqua mentre lavori, poi rimetti white) */
+.space { 
+    background: black; 
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1px;
+}
+
+.cell {
+	flex: 1 1 calc(50% - 0.5px);           /* ogni cella prende una parte uguale dello spazio */
+	min-width: 0;      /* permette di restringersi */
+	min-height: 0;
+	background: white;
+}
+
+/* tutti gli elementi condividono tempo, andamento e direzione */
+.rect, .space {
+	position: absolute;
+	animation-duration: 5s;
+	animation-timing-function: ease-in-out;
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+}
+
+/* nero in alto a sinistra */
+.rect1 {
+	top: 0; left: 0;
+	animation-name: grow-w, grow-h;
+}
+
+/* nero in basso a destra */
+.rect2 {
+	bottom: 0; right: 0;
+	animation-name: shrink-w, shrink-h;
+}
+
+/* bianco in alto a destra: complementare in larghezza a rect1, uguale in altezza */
+.space1 {
+	top: 0; right: 0;
+	animation-name: shrink-w, grow-h;
+}
+
+/* bianco in basso a sinistra: uguale in larghezza a rect1, complementare in altezza */
+.space2 {
+	bottom: 0; left: 0;
+	animation-name: grow-w, shrink-h;
+}
+
+@keyframes grow-w {
+	from { width: 5%; }
+	to   { width: 95%; }
+}
+
+@keyframes shrink-w {
+	from { width: 95%; }
+	to   { width: 5%; }
+}
+
+@keyframes grow-h {
+	from { height: 5%; }
+	to   { height: 95%; }
+}
+
+@keyframes shrink-h {
+	from { height: 95%; }
+	to   { height: 5%; }
+}
+
+/* .cell { animation: pulse 2s linear infinite alternate; }
+.cell:nth-child(2) { animation-delay: 0.5s; } */
+
+@keyframes share {
+	from { flex-grow: 1; }
+	to   { flex-grow: 4; }
+}
+/* .cell:nth-child(1) { animation: share 3s ease-in-out infinite alternate; } */

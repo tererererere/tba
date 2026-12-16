@@ -1,0 +1,165 @@
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: black;
+  position: relative;
+  overflow: hidden;
+}
+
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(19, 1fr);
+  margin: 10px 50px;
+  height: calc(100% - 20px);
+}
+
+/* i quattro quadrati bianchi agli angoli del foglio */
+.grid::before {
+  content: "";
+  position: absolute;
+  top: -10px;       /* margine sopra (10px) */
+  bottom: -10px;    /* margine sotto (10px) */
+  left: -50px;      /* margine sinistra (50px) */
+  right: -50px;     /* margine destra (50px) */
+  pointer-events: none;
+
+  background:
+    linear-gradient(white, white) top left     / 50px 10px no-repeat,
+    linear-gradient(white, white) top right    / 50px 10px no-repeat,
+    linear-gradient(white, white) bottom left  / 50px 10px no-repeat,
+    linear-gradient(white, white) bottom right / 50px 10px no-repeat;
+}
+
+.colonna {
+  position: relative;
+  background: black;
+  height: 100%;
+}
+
+/* tassello bianco che trasla verticalmente */
+.bianco {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0%;
+  height: 50%;
+  background: white;
+  transition: top 0.45s ease-in-out, height 0.45s ease-in-out;
+}
+
+/* area cliccabile invisibile lungo la linea di divisione */
+.divider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 14px;
+  transform: translateY(-50%);
+  cursor: ns-resize;
+  z-index: 10;
+  transition: top 0.45s ease-in-out;
+}
+
+/* leggera guida visiva solo quando passi il mouse sulla linea */
+/* .divider:hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(138, 138, 138, 0.7);
+} */
