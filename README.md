@@ -17,25 +17,44 @@ Sette linee orizzontali e sette verticali formano una griglia a spaziatura progr
 
      4
 
+    Spiraling
+Una cella nera percorre a spirale una griglia 14×20 dall'esterno verso il centro. Mentre avanza, i @keyframes su CSS Grid espandono dinamicamente la riga e la colonna corrispondenti, comprimendo il resto delle celle in modo sincronizzato.
      
 
 02 Type
 
+    1
     
     CRT
 L'animazione ruota attorno al ragionamento sullo spazio tra le lettere pensato come un intervallo in continuo mutamento. Il movimento che lo crea non è casuale, ma prende forma proprio grazie alla natura variabile della font: ruotate in verticale, la E e la D si dilatano e si contraggono lungo l'asse “wdth”, che determina in modo diretto l'ampiezza del vuoto che le separa.
 
+    2
+   
     Crosswords!
+Una griglia tipografica 12×17 strutturata come un cruciverba. All'interno dello schema, classi dedicate isolano le righe che compongono la frase «CROSSWORDS ARE AMAZING» per differenziarle dal resto del foglio.
 
+    3
+
+    Urbino compass
+Una griglia 3×3 costruisce una bussola attorno a una cella centrale vuota. Le quattro celle cardinali abbinano frecce direzionali e città limitrofe a Urbino, mentre gli angoli hanno dei glifi animati.
+
+    4
+    
     Through the Wire
 Il passaggio del cursore attiva le celle della griglia colorandole di nero e rivelando per contrasto i numeri al loro interno. Ogni cella attraversata avvia un contatore indipendente che sale da 0 a 9 per poi ridiscendere, aumentando e riducendo in parallelo lo spessore della font. 
 Allontanando il cursore l'animazione non si interrompe subito, ma completa il proprio ciclo fino allo zero prima di spegnersi, disegnando sulla superficie una scia che si riassorbe gradualmente.
 
-    4
+    
 
 03 Device
 
     1
+
+    Huh???
+Un testo corrente che cerca di non farsi leggere, più ci si avvicina alla webcam, più il testo si rimpicciolisce, tramite la variabile del peso, quella della larghezza e la dimensione stessa del carattere.
+
+
+    2
 
     Ray
 Aprendo la mano davanti alla webcam, MediaPipe Hands ne traccia i punti chiave e ne calcola l'estensione confrontando la distanza media tra polso e polpastrelli con la dimensione del palmo. Questo dato pilota l'espansione di un'onda radiale che accende le celle bianche della griglia per rivelare i glifi nascosti, modulando al contempo il valore “wght”.
