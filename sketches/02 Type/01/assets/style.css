@@ -68,19 +68,18 @@ body {
   cursor: pointer;
 }
 
-/* la griglia occupa tutto il foglio ed è fatta di 4 righe */
 .grid {
   height: 100%;
 }
 
-/* una riga: alta un quarto del foglio, con una linea sotto (tranne l'ultima) */
+
 .row {
 	display: flex;
 	height: 50%;
 	border-bottom: 0px;
 }
 
-/* una cella: occupa lo spazio della riga, divisa in parti uguali, con la lettera al centro */
+
 .cell-sinistra {
 	flex: 1;
 	min-width: 0;
@@ -95,9 +94,7 @@ body {
 	align-items: flex-end;
 	justify-content: center;
 }
-/* prova a capire come mai la E trema */
 
-/* una linea tra una cella e quella accanto */
 .cell + .cell {
 	border-left: 1px solid #000;
 }
@@ -126,7 +123,6 @@ body {
 	to   { background: grey; }
 }
 
-/* la lettera */
 .glyph {
 	color: white;
 	font-size: 400px;
@@ -145,71 +141,6 @@ body {
 	0%, 6%    { font-variation-settings: "wght" 400, "wdth" 62; }
 	94%, 100% { font-variation-settings: "wght" 400, "wdth" 100; }
 }
-
-
-/* una griglia piccola dentro la cella: 2 colonne e 2 righe, alta quanto tutta la riga */
-/* .mini {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	grid-template-rows: 1fr 1fr;
-	width: 100%;
-	height: 100%;
-} */
-
-/* ogni lettera sta al centro del suo quarto */
-/* .mini .glyph {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-size: 50px;
-} */
-
-/* le linee della griglia piccola: a destra delle lettere nella prima colonna (1ª e 3ª),
-	e sotto le lettere nella prima riga (1ª e 2ª) */
-/* .mini .glyph:nth-child(odd) {
-	border-right: 1px solid #000;
-}
-
-.mini .glyph:nth-child(1){
-	border-bottom: 1px solid #000;
-}
-.mini .glyph:nth-child(2) {
-	border-bottom: 1px solid #000;
-} */
-
-/* due animazioni: la lettera sceglie quale usare con la classe .weight o .italic.
-	durata, andamento, ripetizione infinita, avanti e indietro */
-/* .weight {
-	animation: weight 2s ease-in-out infinite alternate;
-}
-
-.italic {
-	animation: italic 2s ease-in-out infinite alternate;
-}
-
-.width {
-	animation: width 2s ease-in-out infinite alternate;
-} */
-
-
-/* da sottile (100) a grassetto (100), poi torna indietro da sola */
-/* @keyframes weight {
-	from { font-variation-settings: "wght" 100; }
-	to { font-variation-settings: "wght" 900; }
-} */
-
-/* da sottile e dritta a grassetta e corsiva, poi torna indietro da sola */
-/* @keyframes italic {
-	from { font-variation-settings: "wght" 100, "ital" 0; }
-	to { font-variation-settings: "wght" 100, "ital" 1; }
-} */
-/* da stretto (62) a largo (100), poi torna indietro da sola */
-/* @keyframes width {
-	from { font-variation-settings: "wght" 100, "wdth" 62; }
-	to { font-variation-settings: "wght" 900, "wdth" 100; }
-} */
-
-/* gli angoli del foglio */
 
 .crop {
 	position: absolute;
