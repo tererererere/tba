@@ -106,14 +106,13 @@ body {
   height: calc(100% - 20px);
 }
 
-/* i quattro quadrati bianchi agli angoli del foglio */
 .grid::before {
   content: "";
   position: absolute;
-  top: -10px;       /* margine sopra (10px) */
-  bottom: -10px;    /* margine sotto (10px) */
-  left: -50px;      /* margine sinistra (50px) */
-  right: -50px;     /* margine destra (50px) */
+  top: -10px;       
+  bottom: -10px;    
+  left: -50px;      
+  right: -50px;     
   pointer-events: none;
 
   background:
@@ -129,7 +128,7 @@ body {
   height: 100%;
 }
 
-/* tassello bianco che trasla verticalmente */
+
 .bianco {
   position: absolute;
   left: 0;
@@ -140,7 +139,7 @@ body {
   transition: top 0.45s ease-in-out, height 0.45s ease-in-out;
 }
 
-/* area cliccabile invisibile lungo la linea di divisione */
+
 .divider {
   position: absolute;
   left: 0;
@@ -152,14 +151,3 @@ body {
   z-index: 10;
   transition: top 0.45s ease-in-out;
 }
-
-/* leggera guida visiva solo quando passi il mouse sulla linea */
-/* .divider:hover::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: rgba(138, 138, 138, 0.7);
-} */

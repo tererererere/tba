@@ -13,7 +13,7 @@ Quattro blocchi animati cambiano dimensione in modo complementare. I rettangoli 
 02 Type
 
     CRT
-L'animazione ruota attorno al ragionamento sullo spazio tra le lettere, pensato come un intervallo in continua rimodulazione. Il movimento che lo crea non è casuale, ma prende forma proprio grazie alla natura variabile della font: ruotate in verticale, la E e la D si dilatano e si contraggono lungo l'asse “wdth”, che determina direttamente l'ampiezza del vuoto che le separa.
+L'animazione ruota attorno al ragionamento sullo spazio tra le lettere pensato come un intervallo in continuo mutamento. Il movimento che lo crea non è casuale, ma prende forma proprio grazie alla natura variabile della font: ruotate in verticale, la E e la D si dilatano e si contraggono lungo l'asse “wdth”, che determina in modo diretto l'ampiezza del vuoto che le separa.
 
     Crosswords!
 
@@ -31,6 +31,6 @@ Allontanando il cursore l'animazione non si interrompe subito, ma completa il pr
 Aprendo la mano davanti alla webcam, MediaPipe Hands ne traccia i punti chiave e ne calcola l'estensione confrontando la distanza media tra polso e polpastrelli con la dimensione del palmo. Questo dato pilota l'espansione di un'onda radiale che accende le celle bianche della griglia per rivelare i glifi nascosti, modulando al contempo il valore “wght”.
 
     It takes two
-Partendo dal concetto di un'interazione che per funzionare richiedesse necessariamente il contributo di due persone abbiamo suddiviso l'inquadratura della webcam in tre aree in cui MediaPipe Hands traccia fino a quattro mani. Nella parte superiore la distanza tra due indici scosta le tendine bianche per rivelare la composizione, mentre in quella inferiore il gesto tra pollice e indice svolge due funzioni distinte: a sinistra sblocca progressivamente le righe, a destra modula le caratteristiche variabili di Unica.
+Ragionando un'interazione che per funzionare richiedesse necessariamente il contributo di due persone abbiamo suddiviso l'inquadratura della webcam in tre aree in cui vengono tracciate quattro mani. Nella parte superiore la distanza tra due indici scosta le tendine per rivelare la composizione, mentre in quella inferiore il gesto tra pollice e indice svolge due funzioni distinte: a sinistra sblocca progressivamente le righe, a destra modula le caratteristiche variabili di Unica.
 
     4

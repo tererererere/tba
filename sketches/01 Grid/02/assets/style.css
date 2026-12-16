@@ -58,8 +58,8 @@ body {
   position: relative;
   overflow: hidden;
   --time: 5s;
-	--min-w: 2.5%;    /* larghezza minima del nero */
-	--max-w: 97.5%;   /* larghezza massima del nero */
+	--min-w: 2.5%;    
+	--max-w: 97.5%;   
 	--min-h: 5%;
 	--max-h: 95%;
 }
@@ -103,83 +103,9 @@ body {
   transform: translateX(100%);
 }
 
-/* .check {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 50%;
-  width: 50%;
-  background-color: red;
-  animation: check 1s linear infinite alternate;
-  transform-origin: bottom left;
-  transform: scale(2);
-}
 
-.check1 {
-  position: absolute;
-  right: 0;
-  top: 0;
-  height: 50%;
-  width: 50%;
-  background-color: black;
-  animation: check2 1s linear infinite alternate;
-} */
-
-/* .check {
-  position: relative;
-  float: left;
-  background-color: grey;
-  animation: check 5s ease-in-out infinite alternate;
-}
-
-.check1 {
-  position: relative;
-  float: right;
-  background-color: grey;
-  animation: check 5s ease-in-out infinite alternate-reverse;
-} */
-/* cerca di capire come funziona ease-in-out e come cambiare keyframe per farlo funzionare */
-
-/* .rect1 {
-  position: absolute;
-  width: 50%;
-  height: 100%;
-  bottom: 0;
-  background-color: black;
-  
-}
-
-.rect2 {
-  position: absolute;
-  width: 50%;
-  height: 100%;
-  right: 0;
-  background-color: black;
-}
-
-@keyframes check {
-  0% {
-    height: 5%;
-  }
-
-  100% {
-    height: 95%;
-  }
-  0% {
-    width: 5%;
-  }
-
-  100% {
-    width: 195%
-  }
-}
- */
-
-
-/* le parti nere */
 .rect  { background: black; }
 
-/* gli spazi bianchi (aqua mentre lavori, poi rimetti white) */
 .space { 
     background: black; 
     display: flex;
@@ -188,13 +114,13 @@ body {
 }
 
 .cell {
-	flex: 1 1 calc(50% - 0.5px);           /* ogni cella prende una parte uguale dello spazio */
-	min-width: 0;      /* permette di restringersi */
+	flex: 1 1 calc(50% - 0.5px);           
+	min-width: 0;      
 	min-height: 0;
 	background: white;
 }
 
-/* tutti gli elementi condividono tempo, andamento e direzione */
+
 .rect, .space {
 	position: absolute;
 	animation-duration: 5s;
@@ -203,25 +129,25 @@ body {
 	animation-direction: alternate;
 }
 
-/* nero in alto a sinistra */
+
 .rect1 {
 	top: 0; left: 0;
 	animation-name: grow-w, grow-h;
 }
 
-/* nero in basso a destra */
+
 .rect2 {
 	bottom: 0; right: 0;
 	animation-name: shrink-w, shrink-h;
 }
 
-/* bianco in alto a destra: complementare in larghezza a rect1, uguale in altezza */
+
 .space1 {
 	top: 0; right: 0;
 	animation-name: shrink-w, grow-h;
 }
 
-/* bianco in basso a sinistra: uguale in larghezza a rect1, complementare in altezza */
+
 .space2 {
 	bottom: 0; left: 0;
 	animation-name: grow-w, shrink-h;
@@ -247,11 +173,7 @@ body {
 	to   { height: 5%; }
 }
 
-/* .cell { animation: pulse 2s linear infinite alternate; }
-.cell:nth-child(2) { animation-delay: 0.5s; } */
-
 @keyframes share {
 	from { flex-grow: 1; }
 	to   { flex-grow: 4; }
 }
-/* .cell:nth-child(1) { animation: share 3s ease-in-out infinite alternate; } */
