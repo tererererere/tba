@@ -45,7 +45,6 @@ Il passaggio del cursore attiva le celle della griglia colorandole di nero e riv
 Allontanando il cursore l'animazione non si interrompe subito, ma completa il proprio ciclo fino allo zero prima di spegnersi, disegnando sulla superficie una scia che si riassorbe gradualmente.
 
     
-
 03 Device
 
     1
@@ -59,7 +58,12 @@ Un testo corrente che cerca di non farsi leggere, più ci si avvicina alla webca
     Ray
 Aprendo la mano davanti alla webcam, MediaPipe Hands ne traccia i punti chiave e ne calcola l'estensione confrontando la distanza media tra polso e polpastrelli con la dimensione del palmo. Questo dato pilota l'espansione di un'onda radiale che accende le celle bianche della griglia per rivelare i glifi nascosti, modulando al contempo il valore “wght”.
 
-    It takes two
-Ragionando un'interazione che per funzionare richiedesse necessariamente il contributo di due persone abbiamo suddiviso l'inquadratura della webcam in tre aree in cui vengono tracciate quattro mani. Nella parte superiore la distanza tra due indici scosta le tendine per rivelare la composizione, mentre in quella inferiore il gesto tra pollice e indice svolge due funzioni distinte: a sinistra sblocca progressivamente le righe, a destra modula le caratteristiche variabili di Unica.
+    3
+
+    Cesare
+In questo sketch, oltre al volume del microfono, ho deciso di usare anche una web Speech API. Le parole pronunciate al microfono vengono trascritte lettera per lettera in una griglia CSS che ricalcola righe, colonne e dimensione del testo per occupare sempre tutto il foglio. Contemporaneamente, il volume della voce modula in tempo reale il peso del variable font su tutti i glifi.
 
     4
+    
+    It takes two
+Ragionando un'interazione che per funzionare richiedesse necessariamente il contributo di due persone abbiamo suddiviso l'inquadratura della webcam in tre aree in cui vengono tracciate quattro mani. Nella parte superiore la distanza tra due indici scosta le tendine per rivelare la composizione, mentre in quella inferiore il gesto tra pollice e indice svolge due funzioni distinte: a sinistra sblocca progressivamente le righe, a destra modula le caratteristiche variabili di Unica.
