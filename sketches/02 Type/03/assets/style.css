@@ -1,0 +1,419 @@
+/* il font variabile Unica: l'asse wght è lo spessore, da 100 a 900 */
+@font-face {
+  font-family: "Unica Var";
+  src: url("unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* la griglia occupa tutto il foglio ed è fatta di 4 righe */
+.grid {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  
+}
+
+/* una riga: alta un quarto del foglio, con una linea sotto (tranne l'ultima) */
+.row {
+	display: flex;
+	flex: 1;
+	height: auto;
+	border-bottom: 1px solid #000;
+}
+
+.row:hover {
+flex: 2;
+animation: hovering 400ms ease-in-out infinite alternate;
+}
+
+.row:has(.cell-center:hover) {
+	flex: 1;
+	animation: none;
+}
+
+.row:last-child {
+	border-bottom: 0;
+}
+
+/* una cella: occupa lo spazio della riga, divisa in parti uguali, con la lettera al centro */
+.cell {
+	flex: 1;
+	width: 33.3%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+/* 
+.cell_testo {
+  font-size: 100px;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  container-type: inline-size;
+  font-size: 5px;
+
+}
+
+.cell_testo :hover{
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  container-type: inline-size;
+  animation-play-state: running; 
+}
+ */
+
+.cell:hover {
+flex: 2;
+background-color: black;
+animation: hovering 400ms ease-in-out infinite alternate;
+}
+
+.cell-center {
+	background-color: black;
+}
+
+.cell-center:hover {
+	flex: 1.15;
+	background-color: white;
+	animation: none;
+}
+
+.grid:has(.cell-center:hover) .cell-direction {
+	background-color: black;
+}
+
+
+
+/* la lettera */
+.glyph {
+	color: #000;
+	font-size: 60px;
+	line-height: 100%;
+	font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-variation-settings: "wght" 500, "wdth" 100;
+	animation: not-hovering 400ms ease-in-out infinite alternate;
+	scrollbar-color: transparent;
+
+
+}
+
+.glyph_corrente_nord {
+	color: #000;
+	font-size: 10px;
+	line-height: 100%;
+	font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-variation-settings: "wght" 500, "wdth" 100;
+	animation: not-hovering 400ms ease-in-out infinite alternate;
+	overflow-wrap: anywhere;
+	padding-left: 5px;
+	padding-right: 5px;
+	text-align: center;
+	align-self: flex-start;
+}
+
+.glyph_corrente_sud {
+	color: #000;
+	font-size: 10px;
+	line-height: 100%;
+	font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-variation-settings: "wght" 500, "wdth" 100;
+	animation: not-hovering 400ms ease-in-out infinite alternate;
+	overflow-wrap: anywhere;
+	padding-left: 5px;
+	padding-right: 5px;
+	text-align: end;
+align-self: flex-end;
+}
+
+.glyph_corrente_est {
+	color: #000;
+	font-size: 10px;
+	line-height: 100%;
+	font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-variation-settings: "wght" 500, "wdth" 100;
+	animation: not-hovering 400ms ease-in-out infinite alternate;
+	overflow-wrap: anywhere;
+	padding-left: 5px;
+	padding-right: 5px;
+	text-align: right;
+}
+
+.glyph_corrente_ovest {
+	color: #000;
+	font-size: 10px;
+	line-height: 100%;
+	font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-variation-settings: "wght" 500, "wdth" 100;
+	animation: not-hovering 400ms ease-in-out infinite alternate;
+	overflow-wrap: anywhere;
+	padding-left: 5px;
+	padding-right: 5px;
+
+	text-align: left;
+}
+
+.glyph_corrente_nord,
+.glyph_corrente_sud,
+.glyph_corrente_est,
+.glyph_corrente_ovest {
+	display: none;
+}
+
+
+.cell:hover .glyph {
+font-variation-settings:"wdth" 85, "ital" 1, "wght" 900;
+color: white;
+display: flex;
+align-items: center;
+justify-content: center;
+flex: 2;
+height: 66%;
+/* animation-play-state: running; */
+animation: hovering 400ms ease-in-out infinite alternate;
+font-size: 40px;
+overflow-wrap: anywhere;
+/* overflow: auto; */
+scrollbar-color: transparent;
+}
+
+.cell:hover .glyph_corrente_nord,
+.cell:hover .glyph_corrente_est,
+.cell:hover .glyph_corrente_ovest,
+.cell:hover .glyph_corrente_sud,
+.grid:has(.cell-center:hover) .cell-direction .glyph_corrente_nord,
+.grid:has(.cell-center:hover) .cell-direction .glyph_corrente_est,
+.grid:has(.cell-center:hover) .cell-direction .glyph_corrente_ovest,
+.grid:has(.cell-center:hover) .cell-direction .glyph_corrente_sud {
+font-variation-settings:"wdth" 85, "ital" 1, "wght" 900;
+padding-left: 5px;
+padding-right: 5px;
+color: white;
+display: flex;
+justify-content: center;
+text-align: center;
+flex: 2;
+height: 66%;
+/* animation-play-state: running; */
+animation: testo 5s ease-in-out infinite alternate;
+font-size: 34px;
+overflow-wrap: anywhere;
+}
+
+
+
+.cell:hover .glyph_corrente_nord,
+.grid:has(.cell-center:hover) .cell-direction .glyph_corrente_nord {
+	position: relative;
+	top: 10%;
+}
+
+.cell:hover .glyph_corrente_sud,
+.grid:has(.cell-center:hover) .cell-direction .glyph_corrente_sud {
+	align-items: flex-end;
+	position: relative;
+	bottom: 10%;
+}
+
+.cell:hover .glyph_corrente_est,
+.grid:has(.cell-center:hover) .cell-direction .glyph_corrente_est {
+	align-items: center;
+	justify-content: flex-end;
+	text-align: right;
+}
+
+.cell:hover .glyph_corrente_ovest,
+.grid:has(.cell-center:hover) .cell-direction .glyph_corrente_ovest {
+	align-items: center;
+	justify-content: flex-start;
+	text-align: left;
+}
+
+.grid:has(.cell-center:hover) .cell-direction .glyph_corrente_nord,
+.grid:has(.cell-center:hover) .cell-direction .glyph_corrente_sud,
+.grid:has(.cell-center:hover) .cell-direction .glyph_corrente_est,
+.grid:has(.cell-center:hover) .cell-direction .glyph_corrente_ovest {
+	font-size: clamp(16px, 2vw, 28px);
+	min-width: 0;
+	max-width: 100%;
+}
+
+.cell:hover .glyph-direction,
+.grid:has(.cell-center:hover) .cell-direction .glyph-direction {
+	display: none;
+}
+
+
+
+/* una linea tra una cella e quella accanto */
+.cell + .cell {
+	border-left: 1px solid #000;
+}
+
+.stack {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.stack .glyph {
+  grid-area: 1 / 1;
+}
+
+
+.row,
+.cell {
+  transition: flex 400ms ease-in-out;
+}
+
+/* due animazioni: la lettera sceglie quale usare con la classe .weight o .italic.
+	durata, andamento, ripetizione infinita, avanti e indietro */
+/* .weight {
+	animation: hovering 1450ms ease-in-out infinite alternate;
+
+}
+
+.italic {
+	animation: hovering 900ms ease-in-out infinite alternate;
+}
+
+.width {
+	animation: hovering 500ms ease-in-out infinite alternate;
+}
+
+.weight, .italic, .width {
+	animation-play-state: paused;
+}
+ */
+
+
+
+/* da sottile (100) a grassetto (100), poi torna indietro da sola */
+@keyframes hovering {
+	from {flex-grow: 1;
+		font-size: 80px;
+		font-variation-settings: "wght" 900, /* "ital" 1, */ "wdth" 62;
+	}
+	to {flex-grow: 2;
+		font-size: 125px;
+		font-variation-settings: "wght" 100, /* "ital" 0, */ "wdth" 100;
+	}
+}
+
+
+
+/* @keyframes not-hovering {
+	from {font-variation-settings: "ital" 0;}
+	to {font-variation-settings: "ital" 1;}
+} */
+
+@keyframes testo {
+	from {font-variation-settings: "wght" 100;}
+	to {font-variation-settings: "wght" 900;}
+}
+
+.crop {
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	pointer-events: none;
+}
+
+.tl {
+	left: 0;
+	top: -19px;
+	border-right: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(-100%);
+}
+
+.tr {
+	right: 0;
+	top: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(100%);
+}
+
+.bl {
+	left: 0;
+	bottom: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(-100%);
+}
+
+.br {
+	right: 0;
+	bottom: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(100%);
+}

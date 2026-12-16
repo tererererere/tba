@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+	<html lang="it">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+		<title>Examples / Basics / 3: Animated glyphs</title>
+		<link rel="stylesheet" href="assets/style.css" />
+	</head>
+	<body>
+		<header id="info">
+			<p class="title">Urbino compass</p>
+			<p>Tullio Natale, Teresa Tonelotto</p>
+		</header>
+		<div class="stage">
+			<div class="frame">
+				<span class="crop tl"></span>
+				<span class="crop tr"></span>
+				<span class="crop bl"></span>
+				<span class="crop br"></span>
+				<div id="sheet">
+					<div class="grid">
+
+						<div class="row">
+							<div class="cell"><div class="glyph hovering" style="--delay: 0">!!!</div></div>
+							<div class="cell cell-direction">
+								<div class="glyph glyph-direction">↑</div>
+								<div class="glyph_corrente_nord hovering">NORD! Riccione</div>
+							</div>
+							<div class="cell"><div class="glyph hovering">@</div></div>
+						</div>
+
+						<div class="row"> 			<!-- Aggiungere una class che fa da flexbox per testo corrente -->
+							<div class="cell cell-direction">
+								<div class="glyph glyph-direction">←</div>
+								<div class="glyph_corrente_ovest hovering">OVEST! Bibbiena</div>
+							</div>
+							<div class="cell cell-center"></div>
+							<div class="cell cell-direction">
+								<div class="glyph glyph-direction">→</div>
+								<div class="glyph_corrente_est hovering">EST! EST! EST! Ancona</div>
+							</div>
+							<!-- <div class="cell"><div class="glyph hovering" style="--delay: 2500ms">E</div></div> -->
+						</div>
+
+						<div class="row">
+							<div class="cell"><div class="glyph hovering">•</div></div>
+							<div class="cell cell-direction">
+								<div class="glyph glyph-direction">↓</div>
+								<div class="glyph_corrente_sud hovering">SUD! Gubbio</div>
+							</div>
+							<div class="cell"><div class="glyph hovering">?</div></div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
+</html>
