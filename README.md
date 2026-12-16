@@ -1,4 +1,5 @@
 01 Grid
+
     1
 
     Gate
@@ -8,6 +9,7 @@
     4
 
 02 Type
+
     CRT
 
     Crosswords!
@@ -17,6 +19,7 @@
     4
 
 03 Device
+
     1
 
     2
