@@ -5,13 +5,23 @@
     Docking
 Quattro blocchi animati cambiano dimensione in modo complementare. I rettangoli neri si muovono in direzioni opposte mentre i contenitori bianchi usano “flex-box” per adattare le celle interne allo spazio che resta.
 
+    2
+
+    Double of the double of the double...
+Sette linee orizzontali e sette verticali formano una griglia a spaziatura progressiva che raddoppia a ogni passo. Le due serie si muovono in modo alternato ribaltando ciclicamente le proprie posizioni da un lato all'altro del foglio.
+
     3
 
     Gate
  La composizione sfrutta la modularità e l'interazione al clic per legare in modo complementare pieni e vuoti, facendo sì che le colonne si adattino a ogni cambio di proporzione.
 
+     4
+
+     
+
 02 Type
 
+    
     CRT
 L'animazione ruota attorno al ragionamento sullo spazio tra le lettere pensato come un intervallo in continuo mutamento. Il movimento che lo crea non è casuale, ma prende forma proprio grazie alla natura variabile della font: ruotate in verticale, la E e la D si dilatano e si contraggono lungo l'asse “wdth”, che determina in modo diretto l'ampiezza del vuoto che le separa.
 
