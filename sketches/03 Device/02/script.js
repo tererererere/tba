@@ -1,34 +1,33 @@
-// === PARAMETRI REGOLABILI ===
 const ROWS = 32;
 const COLS = 23;
 
-// Escursione del peso del variable font in base all'apertura della mano
-const WGHT_CLOSED = 900; // mano chiusa = bold/black
-const WGHT_OPEN = 200;   // mano aperta = extra-light
-const BASE_WDTH = 100;   // larghezza fissa
 
-// Soglie di apertura della mano (rapporto tra lunghezza dita e grandezza palmo)
-const FIST_CLOSED = 1.1;     // sotto questo valore = pugno chiuso (tutto nero)
-const PALM_OPEN = 1.75;      // sopra questo valore = palmo completamente aperto
+const WGHT_CLOSED = 900; 
+const WGHT_OPEN = 200;   
+const BASE_WDTH = 100;   
 
-// Ritmo e geometria dell'onda vettoriale
-const WAVE_SPEED = 3.4;      // velocità con cui gli anelli escono dal centro
-const WAVE_FREQ = 11.5;      // numero di anelli visibili (più alto = onde più fitte)
-const WAVE_THRESHOLD = 0.55; // spessore della fascia bianca (0.35 = larga, 0.7 = sottile)
-const SMOOTHING = 0.14;      // reattività apertura/chiusura pugno
 
-// Stile delle linee della mano sulla webcam
-const HAND_LINE_COLOR = "aqua"; // blu nitido
-const HAND_LINE_WIDTH = 2;       // molto fine (prova 1 per ancora più sottile, 1.8 per più marcata)
+const FIST_CLOSED = 1.1;     
+const PALM_OPEN = 1.75;      
 
-// === ELEMENTI DOM ===
+
+const WAVE_SPEED = 3.4;      
+const WAVE_FREQ = 11.5;      
+const WAVE_THRESHOLD = 0.55; 
+const SMOOTHING = 0.14;      
+
+
+const HAND_LINE_COLOR = "aqua"; 
+const HAND_LINE_WIDTH = 2;       
+
+
 const video = document.getElementById("webcam");
 const valueEl = document.getElementById("value");
 const canvas = document.getElementById("overlay");
 const ctx = canvas.getContext("2d");
 
-// Pre-calcoliamo distanza dal centro e angolo per ogni casella (.cell)
-const MAX_DIST = Math.hypot(0.7, 1.0); // rispetta le proporzioni 7:10 del foglio
+
+const MAX_DIST = Math.hypot(0.7, 1.0); 
 const cells = Array.from(document.querySelectorAll(".cell")).map((cellEl, index) => {
   const row = Math.floor(index / COLS);
   const col = index % COLS;
@@ -49,15 +48,15 @@ const cells = Array.from(document.querySelectorAll(".cell")).map((cellEl, index)
   };
 });
 
-// === STATO ===
+
 let detector = null;
-let targetAmount = 0; // 0 = pugno chiuso, 1 = palmo aperto
+let targetAmount = 0; 
 let smoothAmount = 0;
 let waveTime = 0;
 let isBlack = true;
 let lastFrameTime = performance.now();
 
-// === FUNZIONI DI UTILITÀ ===
+
 function map(v, a, b, c, d) {
   const t = Math.min(Math.max((v - a) / (b - a), 0), 1);
   return c + t * (d - c);
@@ -67,14 +66,14 @@ function dist(p, q) {
   return Math.hypot(p.x - q.x, p.y - q.y);
 }
 
-// Percorsi continui della mano (le 5 dita + l'arco del palmo)
+
 const HAND_PATHS = [
-  [0, 1, 2, 3, 4],     // pollice
-  [0, 5, 6, 7, 8],     // indice
-  [0, 9, 10, 11, 12],  // medio
-  [0, 13, 14, 15, 16], // anulare
-  [0, 17, 18, 19, 20], // mignolo
-  [5, 9, 13, 17],      // arco morbido del palmo
+  [0, 1, 2, 3, 4],     
+  [0, 5, 6, 7, 8],     
+  [0, 9, 10, 11, 12],  
+  [0, 13, 14, 15, 16], 
+  [0, 17, 18, 19, 20], 
+  [5, 9, 13, 17],      
 ];
 
 const FINGERTIPS = [8, 12, 16, 20];
@@ -145,7 +144,7 @@ async function detect() {
   requestAnimationFrame(detect);
 }
 
-// === ANIMAZIONE VETTORIALE DELLE CASELLE BIANCHE + PESO ===
+
 function resetGrid() {
   const defaultVariation = `"wght" ${WGHT_CLOSED}, "wdth" ${BASE_WDTH}, "ital" 0`;
   for (let i = 0; i < cells.length; i++) {
@@ -160,17 +159,17 @@ function resetGrid() {
 }
 
 function updateGrid(t, amount) {
-  // Il raggio attivo si apre e si chiude radialmente dal centro
+  
   const activeRadius = map(amount, 0, 1, -0.15, 1.2);
 
-  // Calcola wght (900 a mano chiusa -> 200 a mano aperta) con wdth fisso a 100
+  
   const wght = map(amount, 0, 1, WGHT_CLOSED, WGHT_OPEN).toFixed(0);
   const variation = `"wght" ${wght}, "wdth" ${BASE_WDTH}, "ital" 0`;
 
   for (let i = 0; i < cells.length; i++) {
     const c = cells[i];
 
-    // 1. Deformazione sinuosa del profilo radiale
+    
     const organicWarp =
       0.1 * Math.sin(c.angle * 3 + t * 1.1) +
       0.05 * Math.cos(c.angle * 5 - t * 0.7);
@@ -178,11 +177,11 @@ function updateGrid(t, amount) {
     const warpedDist = c.dist + organicWarp;
     const warpedNormDist = warpedDist / MAX_DIST;
 
-    // 2. Onda in loop continuo dal centro verso l'esterno
+   
     const phase = warpedDist * WAVE_FREQ - t * WAVE_SPEED;
     const wave = (Math.cos(phase) + 1) * 0.5;
 
-    // 3. Accensione vettoriale netta della casella bianca e aggiornamento peso del font
+    
     const shouldBeOn = warpedNormDist <= activeRadius && wave >= WAVE_THRESHOLD;
 
     if (shouldBeOn) {
@@ -219,7 +218,6 @@ function animate(now) {
   requestAnimationFrame(animate);
 }
 
-// === AVVIO WEBCAM E MODELLO MEDIAPIPE ===
 async function init() {
   try {
     await tf.setBackend("webgl");

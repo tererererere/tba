@@ -97,7 +97,6 @@ body {
 	color: #bcbcbc;
 }
 
-/* tendine verticali nere sopra l'intero foglio */
 .tendine {
 	position: absolute;
 	inset: 0;
@@ -122,7 +121,6 @@ body {
 	right: 0;
 }
 
-/* anteprima della webcam con overlay, specchiata */
 #cam {
 	position: absolute;
 	left: 16px;
@@ -145,7 +143,6 @@ body {
 	height: 100%;
 }
 
-/* gli angoli del foglio */
 .crop {
 	position: absolute;
 	width: 14px;

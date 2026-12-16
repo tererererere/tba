@@ -10,31 +10,28 @@ const distanceEl = document.getElementById("distanceValue");
 const aperturaEl = document.getElementById("aperturaValue");
 const typeEl = document.getElementById("typeValue");
 
-// soglie zona alta (distanza tra i due indici rispetto alla larghezza della webcam)
+
 const DIST_TENDINE_CHIUSE = 0.08;
 const DIST_TENDINE_APERTE = 0.65;
 
-// soglie zona bassa - mano destra (rapporto distanza pollice-indice / lunghezza palmo)
+
 const PINCH_FONT_VICINI = 0.25;
 const PINCH_FONT_LONTANI = 1.15;
 
-// soglie zona bassa - mano sinistra (isteresi per evitare doppi tap)
-const TAP_CHIUDI = 0.28; // sotto questa soglia scatta il tap
-const TAP_APRI = 0.45;   // devi riaprire oltre questa soglia prima del tap successivo
 
-// valori di riposo del carattere
+const TAP_CHIUDI = 0.28; 
+const TAP_APRI = 0.45;   
+
 const BASE_WGHT = 900;
 const BASE_WDTH = 100;
 const BASE_ITAL = 0;
 
 let detector;
 
-// stati correnti
-let aperturaCorrente = 0; // 0 = chiuse, 100 = aperte
-let unlockedCount = 0;    // quante lettere sono sbloccate in diretta (0..9)
+let aperturaCorrente = 0; 
+let unlockedCount = 0;    
 let isLeftPinched = false;
 
-// stato smorzato indipendente per ogni lettera
 const glyphStates = Array.from(glyphs, () => ({
 	wght: BASE_WGHT,
 	wdth: BASE_WDTH,
@@ -50,7 +47,6 @@ function map(value, a, b, c, d) {
 	return c + t * (d - c);
 }
 
-// rapporto tra distanza pollice-indice e lunghezza del palmo (indipendente dalla distanza dalla webcam)
 function getPinchRatio(keypoints) {
 	const thumbTip = keypoints[4];
 	const indexTip = keypoints[8];
@@ -61,7 +57,6 @@ function getPinchRatio(keypoints) {
 	return distance(thumbTip, indexTip) / palmSize;
 }
 
-// sblocca una lettera in più; al tap che arriva al "!" azzera tutto
 function triggerUnlockTap() {
 	if (unlockedCount < glyphs.length - 1) {
 		unlockedCount++;
@@ -88,8 +83,8 @@ async function detect() {
 	const midX = canvas.width / 2;
 
 	const topIndices = [];
-	let bottomRightHand = null; // destra nell'anteprima specchiata -> controllo peso font
-	let bottomLeftHand = null;  // sinistra nell'anteprima specchiata -> tap di sblocco
+	let bottomRightHand = null; 
+	let bottomLeftHand = null;  
 
 	for (const hand of hands) {
 		const keypoints = hand.keypoints;
@@ -98,8 +93,7 @@ async function detect() {
 		if (indexTip.y < midY) {
 			topIndices.push(indexTip);
 		} else {
-			// l'anteprima #cam è specchiata con scaleX(-1):
-			// x < midX = lato destro visivo (mano destra) | x >= midX = lato sinistro visivo (mano sinistra)
+			
 			if (indexTip.x < midX) {
 				if (!bottomRightHand) bottomRightHand = keypoints;
 			} else {
@@ -152,7 +146,7 @@ async function detect() {
 		drawAxis(bottomRightHand[4], bottomRightHand[8], "cyan");
 		const pinchFont = getPinchRatio(bottomRightHand);
 
-		// vicini -> wght 80, wdth 62, ital 1 | lontani -> wght 900, wdth 100, ital 0
+		
 		wghtTarget = map(pinchFont, PINCH_FONT_VICINI, PINCH_FONT_LONTANI, 80, BASE_WGHT);
 		wdthTarget = map(pinchFont, PINCH_FONT_VICINI, PINCH_FONT_LONTANI, 62, BASE_WDTH);
 		italTarget = map(pinchFont, PINCH_FONT_VICINI, PINCH_FONT_LONTANI, 1, BASE_ITAL);
