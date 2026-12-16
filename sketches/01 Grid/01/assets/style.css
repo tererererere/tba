@@ -1,0 +1,756 @@
+:root {
+  --color-primary: #000000;
+}
+
+
+* {
+  
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+@property --base-gap {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 10px;
+}
+
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+ 
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+
+@media (max-width: 768px) {
+   .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  } 
+  /* .flex-container {
+    --base-gap: min(12.5vw, 7.5vh);
+  } */
+}
+
+
+/* .flex-container-v {
+  --base-gap: max(12.5vw, 7.5vw)
+} */
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  position: relative;
+  overflow: hidden; 
+}
+
+.frame-height {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 4px;
+  font-size: 10px;
+  color: #8a8a8a;
+}
+
+.oriz1 {
+  animation-name: line-oriz1;
+  animation-duration: 8s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  /* animation-direction: alternate; */
+  animation-delay: 0s;
+}
+/*
+  +++
+  +++
+  +++          
+  +++
+  +++          SE RIESCI METTI 33%, 66%, 99% ecc... dividi 100 in 3 frazioni quindi 
+  +++      
+  +++  4 posiziolni 
+  +++  2 per direzione
+  +++  quindi verticale. stop, orizzontale,stop, verticale, stop, orizzomtale,stop
+    12,5 ognuna
+*/
+@keyframes line-oriz1 {
+0%{
+top: 98.9285%;
+} 
+12.5% {
+top: 98.9285%; 
+}
+25%{
+top: /* OK calc(100%/28 * 0.3); */ calc(100%/28 * 19.2)
+}
+37.5%{
+top: /* calc(100%/28 * 0.3); */ calc(100%/28 * 19.2)
+}
+50%{
+top: 98.9285%; 
+}
+62.5%{
+top: 98.9285%; 
+}
+75%{
+top: /* calc(100%/28 * 0.3); */ calc(100%/28 * 19.2)
+}
+87.5%{
+top: /* calc(100%/28 * 0.3); */ calc(100%/28 * 19.2)
+}
+} 
+
+
+  @keyframes line-oriz2 {
+
+0%{top: 97.8571%;
+} 
+12.5% {top: 97.8571%;
+}
+25%{top:  /* OK calc(100%/28 * 0.6) */ calc(100%/28 * 9.6); 
+}
+37.5%{top: /* calc(100%/28 * 0.6) */ calc(100%/28 * 9.6); 
+}
+50%{top: 97.8571%;
+}
+62.5%{top: 97.8571%;
+}
+75%{top: /* calc(100%/28 * 0.6) */ calc(100%/28 * 9.6); 
+}
+87.5%{top: /* calc(100%/28 * 0.6) */ calc(100%/28 * 9.6); 
+}
+} 
+
+  @keyframes line-oriz3 {
+
+  0%{top: 95.7143%;
+} 
+12.5% {top: 95.7143%;
+}
+25%{top: /* OK calc(100% / 28 * 1.2) */ calc(100%/28 * 4.8);
+}
+37.5%{top: /* calc(100% / 28 * 1.2) */ calc(100%/28 * 4.8);
+}
+50%{top: 95.7143%;
+}
+62.5%{top: 95.7143%;
+}
+75%{top: /* calc(100% / 28 * 1.2) */ calc(100%/28 * 4.8);
+}
+87.5%{top: /* calc(100% / 28 * 1.2) */ calc(100%/28 * 4.8);
+}
+} 
+
+  @keyframes line-oriz4 {
+
+  0%{top: 91.4287%;
+} 
+12.5% {top: 91.4287%;
+}
+25%{top: calc(100%/28 * 2.4)
+}
+37.5%{top: calc(100%/28 * 2.4)
+}
+50%{top: 91.4287%;
+}
+62.5%{top: 91.4287%;
+}
+75%{top: calc(100%/28 * 2.4)
+}
+87.5%{top: calc(100%/28 * 2.4)
+}
+} 
+  @keyframes line-oriz5 {
+
+  0%{top: 82.8574%;
+} 
+12.5% {top: 82.8574%;
+}
+25%{top: /* OK calc(100%/28 * 4.8) */ calc(100% / 28 * 1.2);
+}
+37.5%{top: /* calc(100%/28 * 4.8) */ calc(100% / 28 * 1.2);
+}
+50%{top: 82.8574%;
+}
+62.5%{top: 82.8574%;
+}
+75%{top: /* calc(100%/28 * 4.8) */ calc(100% / 28 * 1.2);
+}
+87.5%{top: /* calc(100%/28 * 4.8) */ calc(100% / 28 * 1.2);
+}
+} 
+  @keyframes line-oriz6 {
+
+    
+  0%{top: 65.7148%;
+} 
+12.5% {top: 65.7148%;
+}
+25%{top: /* OK calc(100%/28 * 9.6) */ calc(100%/28 * 0.6)
+}
+37.5%{top: /* calc(100%/28 * 9.6) */ calc(100%/28 * 0.6)
+}
+50%{top: 65.7148%;
+}
+62.5%{top: 65.7148%;
+}
+75%{top: /* calc(100%/28 * 9.6) */ calc(100%/28 * 0.6)
+}
+87.5%{top: /* calc(100%/28 * 9.6) */ calc(100%/28 * 0.6)
+}
+
+} 
+  @keyframes line-oriz7 {
+
+0%{top: 31.4297%;
+} 
+12.5% {top: 31.4297%;
+}
+25%{top: /* OK calc(100%/28 * 19.2) */ calc(100%/28 * 0.3);
+}
+37.5%{top: /* calc(100%/28 * 19.2) */ calc(100%/28 * 0.3);
+}
+50%{top: 31.4297%;
+}
+62.5%{top: 31.4297%;
+}
+75%{top: /* calc(100%/28 * 19.2) */ calc(100%/28 * 0.3);
+}
+87.5%{top: /* calc(100%/28 * 19.2) */ calc(100%/28 * 0.3);
+}
+} 
+ 
+
+
+.line {
+/*  position: absolute;*/
+  width: 100%;
+  height: 2px;
+  background: #000000;
+  pointer-events: none;
+
+}
+
+.line:nth-child(1) {
+  border-top: 2px var(--color-primary);
+  top: 98.9285%;
+  left: 0;
+  width: 100%;
+  position: absolute;
+  animation-name: line-oriz1;
+}
+
+.line:nth-child(2) {
+  border-top: 2px var(--color-primary);
+  top: 97.8571%;
+  left: 0;
+  width: 100%;
+  position: absolute;
+  animation-name: line-oriz2;
+}
+
+.line:nth-child(3) {
+  border-top: 2px var(--color-primary);
+  top: 95.7143%;
+  left: 0;
+  width: 100%;
+  position: absolute;
+  animation-name: line-oriz3;
+  
+}
+.line:nth-child(4) {
+  border-top: 2px var(--color-primary);
+  top: 91.4287%;
+  left: 0;
+  width: 100%;
+  position: absolute;
+animation-name: line-oriz4;
+}
+.line:nth-child(5) {
+  border-top: 2px var(--color-primary);
+  top: 82.8574%;
+  left: 0;
+  width: 100%;
+  position: absolute;
+  animation-name: line-oriz5;
+}
+.line:nth-child(6) {
+  border-top: 2px var(--color-primary);
+  top: 65.7148%;
+  left: 0;
+  width: 100%;
+  position: absolute;
+  animation-name: line-oriz6;
+}
+.line:nth-child(7) {
+  border-top: 2px var(--color-primary);
+  top: 31.4297%;
+  left: 0;
+  width: 100%;
+  position: absolute;
+  animation-name: line-oriz7;
+ }
+
+ .vert1 {
+  animation-name: line-oriz1;
+  animation-duration: 8s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  /* animation-direction: alternate; */
+  animation-delay: 0s
+}
+
+/*   @keyframes line-vert1 {
+  0%, 20% {
+ left:  calc(100%/28 * 0.3)
+  }
+  40%, 60% {
+    left: 98.9285%;
+  } 
+    80%, 100% {
+   left:  calc(100%/28 * 0.3)
+  }
+}  */
+
+/* in teoria si va ad incrementi di 12.5% che è 100/8, devo solo capire come alternare i movimenti. */
+@keyframes line-vert1 {
+0%{
+left: 98.9285%;
+} 
+12.5% {
+left:  /* OK calc(100%/28 * 0.3); */ calc(100%/28 * 19.2);
+}
+25%{
+left: /* calc(100%/28 * 0.3); */ calc(100%/28 * 19.2);
+}
+37.5%{
+left: 98.9285%;
+}
+50%{
+left: 98.9285%;
+}
+62.5%{
+left: /* calc(100%/28 * 0.3); */ calc(100%/28 * 19.2);
+}
+75%{
+left: /* calc(100%/28 * 0.3); */ calc(100%/28 * 19.2);
+}
+87.5%{
+left: 98.9285%;
+}
+} 
+
+@keyframes line-vert2 {
+  0%{
+left: 97.8571%;
+} 
+12.5% {
+left:  /* OK calc(100%/28 * 0.6); */ calc(100%/28 * 9.6);
+}
+25%{
+left: /* calc(100%/28 * 0.6); */ calc(100%/28 * 9.6);
+}
+37.5%{
+left: 97.8571%;
+}
+50%{
+left: 97.8571%;
+}
+62.5%{
+left: /* calc(100%/28 * 0.6); */ calc(100%/28 * 9.6);
+}
+75%{
+left: /* calc(100%/28 * 0.6); */ calc(100%/28 * 9.6);
+}
+87.5%{
+left: 97.8571%;
+}
+} 
+
+@keyframes line-vert3 {
+  0%{
+left: 95.7143%;
+} 
+12.5% {
+left:  /* calc(100% / 28 * 1.2); */ calc(100%/28 * 4.8);
+}
+25%{
+left: /* calc(100% / 28 * 1.2); */ calc(100%/28 * 4.8);
+}
+37.5%{
+left: 95.7143%;
+}
+50%{
+left: 95.7143%;
+}
+62.5%{
+left: /* calc(100% / 28 * 1.2); */ calc(100%/28 * 4.8);
+}
+75%{
+left: /* calc(100% / 28 * 1.2); */ calc(100%/28 * 4.8);
+}
+87.5%{
+left: 95.7143%;
+}
+} 
+
+@keyframes line-vert4 {
+  0%{
+left: 91.4287%;
+} 
+12.5% {
+left:  calc(100%/28 * 2.4);
+}
+25%{
+left: calc(100%/28 * 2.4);
+}
+37.5%{
+left: 91.4287%;
+}
+50%{
+left: 91.4287%;
+}
+62.5%{
+left: calc(100%/28 * 2.4);
+}
+75%{
+left: calc(100%/28 * 2.4);
+}
+87.5%{
+left: 91.4287%;
+}
+} 
+
+@keyframes line-vert5 {
+  0%{
+left: 82.8574%;
+} 
+12.5% {
+left:  /* calc(100%/28 * 4.8); */ calc(100% / 28 * 1.2);
+}
+25%{
+left: /* calc(100%/28 * 4.8); */ calc(100% / 28 * 1.2);
+}
+37.5%{
+left: 82.8574%;
+}
+50%{
+left: 82.8574%;
+}
+62.5%{
+left: /* calc(100%/28 * 4.8); */ calc(100% / 28 * 1.2);
+}
+75%{
+left: /* calc(100%/28 * 4.8); */ calc(100% / 28 * 1.2);
+}
+87.5%{
+left: 82.8574%;
+}
+} 
+
+@keyframes line-vert6 {
+  0%{
+left: 65.7148%;
+} 
+12.5% {
+left:  /* OK calc(100%/28 * 9.6); */ calc(100%/28 * 0.6);
+}
+25%{
+left: /* calc(100%/28 * 9.6); */ calc(100%/28 * 0.6);
+}
+37.5%{
+left: 65.7148%;
+}
+50%{
+left: 65.7148%;
+}
+62.5%{
+left: /* calc(100%/28 * 9.6); */ calc(100%/28 * 0.6);
+}
+75%{
+left: /* calc(100%/28 * 9.6); */ calc(100%/28 * 0.6);
+}
+87.5%{
+left: 65.7148%;
+}
+} 
+
+@keyframes line-vert7 {
+  0%{
+left: 31.4297%;
+} 
+12.5% {
+left:  /* OK calc(100%/28 * 19.2); */ calc(100%/28 * 0.3);
+}
+25%{
+left: /* calc(100%/28 * 19.2); */ calc(100%/28 * 0.3);
+}
+37.5%{
+left: 31.4297%;
+}
+50%{
+left: 31.4297%;
+}
+62.5%{
+left: /* calc(100%/28 * 19.2); */ calc(100%/28 * 0.3);
+}
+75%{
+left: /* calc(100%/28 * 19.2); */ calc(100%/28 * 0.3);
+}
+87.5%{
+left: 31.4297%;
+}
+} 
+
+
+
+/*   @keyframes line-vert2 {
+    0%, 20% {
+ left:  calc(100%/28 * 0.6)
+  }
+  40%, 60% {
+    left: 97.8571%;
+  } 
+    80%, 100% {
+   left:  calc(100%/28 * 0.6)
+  }
+} 
+  @keyframes line-vert3 {
+  0%, 20% {
+ left: calc(100%/28 * 1.2)
+  }
+  40%, 60% {
+    left: 95.7143%;
+  } 
+    80%, 100% {
+ left: calc(100%/28 * 1.2)
+  }
+} 
+
+  @keyframes line-vert4 {
+  0%, 20% {
+ left:  calc(100%/28 * 2.4)
+  }
+  40%, 60% {
+    left: 91.4287%;
+  } 
+    80%, 100% {
+   left:  calc(100%/28 * 2.4)
+  }
+} 
+  @keyframes line-vert5 {
+  0%, 20% {
+ left:  calc(100%/28 * 4.8)
+  }
+  40%, 60% {
+    left: 82.8574%;
+  } 
+    80%, 100% {
+   left:  calc(100%/28 * 4.8)
+  }
+} 
+  @keyframes line-vert6 {
+  0%, 20% {
+ left:  calc(100%/28 * 9.6)
+  }
+  40%, 60% {
+    left: 65.7148%;
+  } 
+    80%, 100% {
+   left:  calc(100%/28 * 9.6)
+  }
+} 
+  @keyframes line-vert7 {
+   0%, 20% {
+  left: calc(100%/28 * 19.2)
+  }
+  40%, 60% {
+    left: 31.4297%;
+  } 
+  80%, 100% {left: calc(100%/28 * 19.2)}
+}  */
+
+.line-width {
+/*  position: absolute;*/
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+}
+
+.line-width :nth-child(1) {
+  border-left: 2px var(--color-primary);
+  top: 0;
+  left: 98.9285%;
+  width: 2px;
+  height: 100%;
+  position: absolute;
+  animation-name: line-vert1;
+}
+.line-width :nth-child(2) {
+  border-left: 2px var(--color-primary);
+  top: 0;
+  left: 97.8571%;
+  width: 2px;
+  height: 100%;
+  position: absolute;
+  animation-name: line-vert2;
+}
+ .line-width :nth-child(3) {
+  border-left: 2px var(--color-primary);
+  top: 0;
+  left: 95.7143%;
+  width: 2px;
+  height: 100%;
+  position: absolute;
+  animation-name: line-vert3;
+}
+
+.line-width :nth-child(4) {
+  border-left: 2px var(--color-primary);
+  top: 0;
+  left: 91.4287%;
+  width: 2px;
+  height: 100%;
+  position: absolute;
+  animation-name: line-vert4;
+}
+
+.line-width :nth-child(5) {
+  border-left: 2px var(--color-primary);
+  top: 0;
+  left: 82.8574%;;
+  width: 2px;
+  height: 100%;
+  position: absolute;
+  animation-name: line-vert5;
+}
+
+.line-width :nth-child(6) {
+  border-left: 2px var(--color-primary);
+  top: 0;
+  left: 65.7148%;
+  width: 2px;
+  height: 100%;
+  position: absolute;
+  animation-name: line-vert6;
+}
+
+.line-width :nth-child(7) {
+  border-left: 2px var(--color-primary);
+  top: 0;
+  left: 31.4297%;
+  width: 2px;
+  height: 100%;
+  position: absolute;
+  animation-name: line-vert7;
+} 
+
+/* .line:nth-child(9) {
+  border-top: 1px solid red;
+  top: calc(100%/28 * 3);
+  left: 0;
+  width: 100%;
+  position: absolute;
+  
+}
+.line:nth-child(10) {
+  border-top: 1px solid red;
+  top: calc(100%/28 * 3);
+  left: 0;
+  width: 100%;
+  position: absolute;
+  
+}
+.line:nth-child(11) {
+  border-top: 1px solid red;
+  top: calc(100%/28 * 3);
+  left: 0;
+  width: 100%;
+  position: absolute;
+  
+}
+.line:nth-child(12) {
+  border-top: 1px solid red;
+  top: calc(100%/28 * 3);
+  left: 0;
+  width: 100%;
+  position: absolute;
+}
+   */
+
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
