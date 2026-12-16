@@ -1,26 +1,23 @@
-#tba - Design dei servizi
-Tullio Natale e Teresa Tonelotto
-
-Grid
+01 Grid
 
     01
-    Docking
-Quattro blocchi animati cambiano dimensione in modo complementare. I rettangoli neri si muovono in direzioni opposte mentre i contenitori bianchi usano “flex-box” per adattare le celle interne allo spazio che resta.
-
-    02
     Double of the double of the double...
 Sette linee orizzontali e sette verticali formano una griglia a spaziatura progressiva che raddoppia a ogni passo. Le due serie si muovono in modo alternato ribaltando ciclicamente le proprie posizioni da un lato all'altro del foglio.
 
+    02
+    Docking
+Quattro blocchi animati cambiano dimensione in modo complementare. I rettangoli neri si muovono in direzioni opposte mentre i contenitori bianchi usano “flex-box” per adattare le celle interne allo spazio che resta.
+
     03
+    Spiraling
+Una cella nera percorre a spirale una griglia 14×20 dall'esterno verso il centro. Mentre avanza, i @keyframes su CSS Grid espandono dinamicamente la riga e la colonna corrispondenti, comprimendo il resto delle celle in modo sincronizzato.
+
+    04
     Gate
  La composizione sfrutta la modularità e l'interazione al clic per legare in modo complementare pieni e vuoti, facendo sì che le colonne si adattino a ogni cambio di proporzione.
 
-    04
-    Spiraling
-Una cella nera percorre a spirale una griglia 14×20 dall'esterno verso il centro. Mentre avanza, i @keyframes su CSS Grid espandono dinamicamente la riga e la colonna corrispondenti, comprimendo il resto delle celle in modo sincronizzato.
-     
-
-02 Type
+    
+02 Font
 
     01
     CRT
