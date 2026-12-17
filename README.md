@@ -32,7 +32,7 @@ Una griglia tipografica 12×17 strutturata come un cruciverba. All'interno dello
 Una griglia 3×3 costruisce una bussola attorno a una cella centrale vuota. Le quattro celle cardinali abbinano frecce direzionali e città limitrofe a Urbino, mentre gli angoli hanno dei glifi animati.
 
     04
-    Through the Wire
+    Through the wire
 Il passaggio del cursore attiva le celle della griglia colorandole di nero e rivelando per contrasto i numeri al loro interno. Ogni cella attraversata avvia un contatore indipendente che sale da 0 a 9 per poi ridiscendere, aumentando e riducendo in parallelo lo spessore della font. 
 Allontanando il cursore l'animazione non si interrompe subito, ma completa il proprio ciclo fino allo zero prima di spegnersi, disegnando sulla superficie una scia che si riassorbe gradualmente.
 
